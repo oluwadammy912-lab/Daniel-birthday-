@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Breaking News: Damilare 🎉</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* BREAKING NEWS */
+.breaking{
+    background:red;
+    padding:15px;
+    font-weight:bold;
+    font-size:18px;
+    white-space:nowrap;
+    animation:slide 10s linear infinite;
+}
+
+@keyframes slide{
+    from{transform:translateX(100%);}
+    to{transform:translateX(-100%);}
+}
+
+/* GOOGLE */
+.google-page{
+    margin-top:100px;
+}
+
+.google-logo{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.search-box{
+    padding:15px;
+    width:280px;
+    border-radius:25px;
+    border:none;
+    margin-top:20px;
+}
+
+.search-button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* RESULT */
+.result{
+    display:none;
+    margin-top:40px;
+    animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+img{
+    width:200px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.countdown{
+    font-size:22px;
+    margin-top:20px;
+}
+
+/* SECRET BUTTON */
+.secret-btn{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#444;
+    color:white;
+}
+
+/* WIKIPEDIA SECTION */
+.wiki{
+    display:none;
+    margin:30px;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* OVERLOAD SCREEN */
+.overload{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    color:red;
+    font-size:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="breaking">
+🚨 BREAKING NEWS: Global celebration begins as Fatogun Daniel Damilare turns +1 today. 🚨
+</div>
+
+<div class="google-page" id="googlePage">
+
+<div class="google-logo">
+<span style="color:#4285F4">G</span>
+<span style="color:#EA4335">o</span>
+<span style="color:#FBBC05">o</span>
+<span style="color:#4285F4">g</span>
+<span style="color:#34A853">l</span>
+<span style="color:#EA4335">e</span>
+</div>
+
+<input class="search-box" value="Who is Fatogun Daniel Damilare?" readonly>
+<br>
+<button class="search-button" onclick="fakeSearch()">Search</button>
+<p id="typing"></p>
+
+</div>
+
+<div class="result" id="resultPage">
+
+<h1>The Birthday King 🎉</h1>
+
+<img src="photo.jpg">
+
+<p>
+Kind. Brilliant. Rare.  
+Officially upgraded today.
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button class="secret-btn" onclick="showSecret()">Open Secret File</button>
+
+</div>
+
+<div class="wiki" id="wikiPage">
+<h2>Fatogun Daniel Damilare</h2>
+<p><strong>Born:</strong> A legendary day</p>
+<p><strong>Known For:</strong> Excellence, intelligence, and being elite.</p>
+<p><strong>Status:</strong> Premium Human Being</p>
+<p>
+This individual has consistently demonstrated high-level charisma,
+rare intelligence, and maximum birthday impact.
+</p>
+<button class="secret-btn" onclick="triggerOverload()">Access Restricted Data</button>
+</div>
+
+<div class="overload" id="overloadScreen">
+⚠ SYSTEM OVERLOAD ⚠<br>
+Too much greatness detected.<br>
+Happy Birthday, Legend.
+</div>
+
+<script>
+
+function fakeSearch(){
+    var text="Searching Damilare...";
+    var i=0;
+    function type(){
+        if(i<text.length){
+            document.getElementById("typing").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,80);
+        }else{
+            setTimeout(showResult,1000);
+        }
+    }
+    type();
+}
+
+function showResult(){
+document.getElementById("googlePage").style.display="none";
+document.getElementById("resultPage").style.display="block";
+document.getElementById("bgMusic").play();
+startCountdown();
+createConfetti();
+}
+
+function startCountdown(){
+var birthday=new Date("March 5, 2026 00:00:00").getTime();
+setInterval(function(){
+var now=new Date().getTime();
+var distance=birthday-now;
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=
+"Countdown: "+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+},1000);
+}
+
+function createConfetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.classList.add("confetti");
+c.style.left=Math.random()*100+"vw";
+c.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+
+function showSecret(){
+document.getElementById("wikiPage").style.display="block";
+}
+
+function triggerOverload(){
+document.getElementById("overloadScreen").style.display="flex";
+}
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Breaking News: Damilare 🎉</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* BREAKING NEWS */
+.breaking{
+    background:red;
+    padding:15px;
+    font-weight:bold;
+    font-size:18px;
+    white-space:nowrap;
+    animation:slide 10s linear infinite;
+}
+
+@keyframes slide{
+    from{transform:translateX(100%);}
+    to{transform:translateX(-100%);}
+}
+
+/* GOOGLE */
+.google-page{
+    margin-top:100px;
+}
+
+.google-logo{
+    font-size:55px;
+    font-weight:bold;
+}
+
+.search-box{
+    padding:15px;
+    width:280px;
+    border-radius:25px;
+    border:none;
+    margin-top:20px;
+}
+
+.search-button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* RESULT */
+.result{
+    display:none;
+    margin-top:40px;
+    animation:fadeIn 2s;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+img{
+    width:200px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+.countdown{
+    font-size:22px;
+    margin-top:20px;
+}
+
+/* SECRET BUTTON */
+.secret-btn{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#444;
+    color:white;
+}
+
+/* WIKIPEDIA SECTION */
+.wiki{
+    display:none;
+    margin:30px;
+    background:white;
+    color:black;
+    padding:20px;
+    border-radius:10px;
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* OVERLOAD SCREEN */
+.overload{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    color:red;
+    font-size:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="breaking">
+🚨 BREAKING NEWS: Global celebration begins as Fatogun Daniel Damilare turns +1 today. 🚨
+</div>
+
+<div class="google-page" id="googlePage">
+
+<div class="google-logo">
+<span style="color:#4285F4">G</span>
+<span style="color:#EA4335">o</span>
+<span style="color:#FBBC05">o</span>
+<span style="color:#4285F4">g</span>
+<span style="color:#34A853">l</span>
+<span style="color:#EA4335">e</span>
+</div>
+
+<input class="search-box" value="Who is Fatogun Daniel Damilare?" readonly>
+<br>
+<button class="search-button" onclick="fakeSearch()">Search</button>
+<p id="typing"></p>
+
+</div>
+
+<div class="result" id="resultPage">
+
+<h1>The Birthday King 🎉</h1>
+
+<img src="photo.jpg">
+
+<p>
+Kind. Brilliant. Rare.  
+Officially upgraded today.
+</p>
+
+<div class="countdown" id="countdown"></div>
+
+<button class="secret-btn" onclick="showSecret()">Open Secret File</button>
+
+</div>
+
+<div class="wiki" id="wikiPage">
+<h2>Fatogun Daniel Damilare</h2>
+<p><strong>Born:</strong> A legendary day</p>
+<p><strong>Known For:</strong> Excellence, intelligence, and being elite.</p>
+<p><strong>Status:</strong> Premium Human Being</p>
+<p>
+This individual has consistently demonstrated high-level charisma,
+rare intelligence, and maximum birthday impact.
+</p>
+<button class="secret-btn" onclick="triggerOverload()">Access Restricted Data</button>
+</div>
+
+<div class="overload" id="overloadScreen">
+⚠ SYSTEM OVERLOAD ⚠<br>
+Too much greatness detected.<br>
+Happy Birthday, Legend.
+</div>
+
+<script>
+
+function fakeSearch(){
+    var text="Searching Damilare...";
+    var i=0;
+    function type(){
+        if(i<text.length){
+            document.getElementById("typing").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,80);
+        }else{
+            setTimeout(showResult,1000);
+        }
+    }
+    type();
+}
+
+function showResult(){
+document.getElementById("googlePage").style.display="none";
+document.getElementById("resultPage").style.display="block";
+document.getElementById("bgMusic").play();
+startCountdown();
+createConfetti();
+}
+
+function startCountdown(){
+var birthday=new Date("March 5, 2026 00:00:00").getTime();
+setInterval(function(){
+var now=new Date().getTime();
+var distance=birthday-now;
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=
+"Countdown: "+days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+},1000);
+}
+
+function createConfetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.classList.add("confetti");
+c.style.left=Math.random()*100+"vw";
+c.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+c.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(c);
+}
+}
+
+function showSecret(){
+document.getElementById("wikiPage").style.display="block";
+}
+
+function triggerOverload(){
+document.getElementById("overloadScreen").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
